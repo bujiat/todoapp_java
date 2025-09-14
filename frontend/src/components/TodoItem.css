@@ -1,0 +1,235 @@
+.todo-item {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-left: 4px solid var(--primary-color);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(74, 144, 226, 0.1);
+}
+
+.todo-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(74, 144, 226, 0.2);
+}
+
+.todo-item:hover::before {
+  transform: scaleX(1);
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+  border-left-color: #4CAF50;
+}
+
+.todo-item.completed::before {
+  background: linear-gradient(90deg, #4CAF50, #81C784);
+}
+
+.todo-content {
+  position: relative;
+  z-index: 1;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.todo-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  flex: 1;
+  line-height: 1.4;
+  transition: var(--transition);
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  min-width: 80px;
+  height: 36px;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  transform: translate(-50%, -50%);
+}
+
+.action-btn:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+.complete-btn {
+  background: var(--gradient-primary);
+  color: white;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.complete-btn.completed {
+  background: var(--gradient-success);
+}
+
+.complete-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.delete-btn {
+  background: var(--gradient-danger);
+  color: white;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.delete-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.todo-description {
+  margin: 0 0 1rem 0;
+  color: #666;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  background: rgba(255, 182, 193, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid var(--secondary-color);
+}
+
+.todo-item.completed .todo-description {
+  opacity: 0.6;
+}
+
+.todo-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.todo-date {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .todo-item {
+    padding: 1rem;
+  }
+  
+  .todo-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  
+  .todo-actions {
+    justify-content: flex-end;
+  }
+  
+  .todo-title {
+    font-size: 1.1rem;
+  }
+  
+  .action-btn {
+    min-width: 60px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+  
+  .btn-text {
+    font-size: 0.75rem;
+  }
+}
+
+.btn-icon {
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.btn-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+@media (max-width: 480px) {
+  .todo-item {
+    padding: 0.875rem;
+  }
+  
+  .todo-title {
+    font-size: 1rem;
+  }
+  
+  .todo-description {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+  
+  .todo-meta {
+    font-size: 0.8rem;
+  }
+}
